@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Board of directors cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#143a78"/>
+      <stop offset="100%" stop-color="#0d254c"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect x="24" y="24" width="592" height="352" rx="14" fill="none" stroke="#ffdc90" stroke-opacity="0.4" stroke-width="1.5"/>
+  <g transform="translate(320,126)">
+    <circle r="54" fill="#153f87" stroke="#c99441" stroke-width="2.5"/>
+    <circle r="46" fill="none" stroke="#ffdc90" stroke-opacity="0.65" stroke-width="1"/>
+    <path fill="#ffdc90" d="M-24 -16h21v4h-5l10 22 10-22h-6v-4h18v4h-6l-15 32h-5l-15-32h-6ZM0 -30l2.5 6.5 6.5 1.5-6.5 1.5-2.5 6.5-2.5-6.5-6.5-1.5 6.5-1.5Z"/>
+  </g>
+  <text x="320" y="218" fill="#ffdc90" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2.4" text-anchor="middle">25TH ANNUAL REPORT · 2025–26</text>
+  <text x="320" y="262" fill="#ffffff" font-family="Georgia, serif" font-size="34" font-weight="700" text-anchor="middle">Board of Directors</text>
+  <line x1="220" y1="286" x2="420" y2="286" stroke="#c99441" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="320" y="318" fill="#d5e6fc" font-family="Segoe UI, Arial, sans-serif" font-size="16" text-anchor="middle">Mudalagi Head Office · Chairman, Vice Chairman &amp; 10 Directors</text>
+  <text x="320" y="346" fill="#9fc0eb" font-family="Segoe UI, Arial, sans-serif" font-size="13" letter-spacing="1.2" text-anchor="middle">SHRI VEMAN CO-OP. CREDIT SOCIETY LTD.</text>
+</svg>

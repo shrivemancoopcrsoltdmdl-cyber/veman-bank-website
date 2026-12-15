@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Annual financial summary cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#102e58"/>
+      <stop offset="100%" stop-color="#154ea4"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c99441"/>
+      <stop offset="100%" stop-color="#ffdc90"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect x="24" y="24" width="592" height="352" rx="14" fill="none" stroke="#c99441" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="48" y="52" width="44" height="3" fill="url(#gold)"/>
+  <text x="104" y="58" fill="#ffdc90" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2.2">25TH ANNUAL REPORT · FY 2025–26</text>
+  <text x="48" y="106" fill="#ffffff" font-family="Georgia, serif" font-size="32" font-weight="700">Annual Financial Summary</text>
+  <text x="48" y="136" fill="#bfd7f6" font-family="Segoe UI, Arial, sans-serif" font-size="16">Shri Veman Co-op. Credit Society Ltd., Mudalagi</text>
+  <g transform="translate(48,166)">
+    <rect width="260" height="84" rx="10" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" fill-rule="evenodd" stroke-opacity="0.18"/>
+    <text x="18" y="30" fill="#ffdc90" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1">TOTAL DEPOSITS</text>
+    <text x="18" y="64" fill="#ffffff" font-family="Georgia, serif" font-size="28" font-weight="700">₹183.63 Cr</text>
+  </g>
+  <g transform="translate(332,166)">
+    <rect width="260" height="84" rx="10" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="18" y="30" fill="#ffdc90" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1">LOANS DISBURSED</text>
+    <text x="18" y="64" fill="#ffffff" font-family="Georgia, serif" font-size="28" font-weight="700">₹114.24 Cr</text>
+  </g>
+  <g transform="translate(48,268)">
+    <rect width="260" height="84" rx="10" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="18" y="30" fill="#ffdc90" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1">NET PROFIT</text>
+    <text x="18" y="64" fill="#ffffff" font-family="Georgia, serif" font-size="28" font-weight="700">₹3.06 Cr</text>
+  </g>
+  <g transform="translate(332,268)">
+    <rect width="260" height="84" rx="10" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="18" y="30" fill="#ffdc90" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1">MEMBERS</text>
+    <text x="18" y="64" fill="#ffffff" font-family="Georgia, serif" font-size="28" font-weight="700">3,999</text>
+  </g>
+</svg>

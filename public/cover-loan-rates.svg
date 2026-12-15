@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Loan interest rates cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="100%" stop-color="#eaf2fd"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect x="24" y="24" width="592" height="352" rx="14" fill="#ffffff" stroke="#dce5ef" stroke-width="1.5"/>
+  <rect x="48" y="52" width="44" height="3" fill="#c99441"/>
+  <text x="104" y="58" fill="#94601c" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2.2">SOCIETY PROSPECTUS</text>
+  <text x="48" y="102" fill="#102e58" font-family="Georgia, serif" font-size="31" font-weight="700">Loan Interest Rates</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="17">
+    <rect x="48" y="130" width="544" height="48" rx="8" fill="#f3f8ff"/>
+    <text x="68" y="160" fill="#102e58" font-weight="600">Gold Loan</text>
+    <text x="572" y="160" fill="#154ea4" font-weight="700" text-anchor="end">13%</text>
+
+    <rect x="48" y="188" width="544" height="48" rx="8" fill="#f3f8ff"/>
+    <text x="68" y="218" fill="#102e58" font-weight="600">Vehicle Loan</text>
+    <text x="572" y="218" fill="#154ea4" font-weight="700" text-anchor="end">13.5%</text>
+
+    <rect x="48" y="246" width="544" height="48" rx="8" fill="#f3f8ff"/>
+    <text x="68" y="276" fill="#102e58" font-weight="600">Agricultural &amp; Medium-term Loan</text>
+    <text x="572" y="276" fill="#154ea4" font-weight="700" text-anchor="end">14%</text>
+
+    <rect x="48" y="304" width="544" height="48" rx="8" fill="#f3f8ff"/>
+    <text x="68" y="334" fill="#102e58" font-weight="600">Surety Loan</text>
+    <text x="572" y="334" fill="#154ea4" font-weight="700" text-anchor="end">17%</text>
+  </g>
+</svg>

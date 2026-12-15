@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.offline/
+legacy/
+*.tsbuildinfo
+.env*
+next-env.d.ts
+*.log
+.vercel/
+bootstrap.cjs
+cachefix.cjs
+tests/*.jpg

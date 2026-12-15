@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Nine years of growth cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3f8ff"/>
+      <stop offset="100%" stop-color="#dceafa"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#102e58"/>
+      <stop offset="100%" stop-color="#154ea4"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect x="24" y="24" width="592" height="352" rx="14" fill="#ffffff" stroke="#dce5ef" stroke-width="1.5"/>
+  <rect x="48" y="52" width="44" height="3" fill="#c99441"/>
+  <text x="104" y="58" fill="#94601c" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2.2">GROWTH TRACK · 2017–2026</text>
+  <text x="48" y="102" fill="#102e58" font-family="Georgia, serif" font-size="31" font-weight="700">Nine Years of Growth</text>
+  <text x="48" y="132" fill="#49607a" font-family="Segoe UI, Arial, sans-serif" font-size="16">Deposits grew from ₹48.08 Cr to ₹183.63 Cr</text>
+  <line x1="48" y1="316" x2="592" y2="316" stroke="#dce5ef" stroke-width="1.5"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#49607a" text-anchor="middle">
+    <rect x="58" y="276" width="38" height="40" rx="5" fill="url(#bar)" opacity="0.65"/>
+    <text x="77" y="336">17–18</text>
+    <rect x="116" y="266" width="38" height="50" rx="5" fill="url(#bar)" opacity="0.7"/>
+    <text x="135" y="336">18–19</text>
+    <rect x="174" y="257" width="38" height="59" rx="5" fill="url(#bar)" opacity="0.75"/>
+    <text x="193" y="336">19–20</text>
+    <rect x="232" y="242" width="38" height="74" rx="5" fill="url(#bar)" opacity="0.8"/>
+    <text x="251" y="336">20–21</text>
+    <rect x="290" y="232" width="38" height="84" rx="5" fill="url(#bar)" opacity="0.85"/>
+    <text x="309" y="336">21–22</text>
+    <rect x="348" y="214" width="38" height="102" rx="5" fill="url(#bar)" opacity="0.9"/>
+    <text x="367" y="336">22–23</text>
+    <rect x="406" y="193" width="38" height="123" rx="5" fill="url(#bar)" opacity="0.95"/>
+    <text x="425" y="336">23–24</text>
+    <rect x="464" y="176" width="38" height="140" rx="5" fill="url(#bar)"/>
+    <text x="483" y="336">24–25</text>
+    <rect x="522" y="160" width="44" height="156" rx="5" fill="#c99441"/>
+    <text x="544" y="336" fill="#102e58" font-weight="700">25–26</text>
+  </g>
+  <text x="77" y="268" fill="#102e58" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">₹48.08 Cr</text>
+  <text x="544" y="150" fill="#94601c" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">₹183.63 Cr</text>
+</svg>

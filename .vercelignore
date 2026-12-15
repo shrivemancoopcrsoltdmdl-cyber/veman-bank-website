@@ -1,0 +1,7 @@
+legacy
+.offline
+tests
+node_modules
+.next
+*.tsbuildinfo
+.git
