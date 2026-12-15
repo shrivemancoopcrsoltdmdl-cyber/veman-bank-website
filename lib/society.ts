@@ -18,7 +18,7 @@ export const society = {
     ["Yadwad", "ಯಾದವಾಡ", "9036499546"],
     ["Mudhol", "ಮುಧೋಳ", "9036499547"],
     ["Jamakhandi", "ಜಮಖಂಡಿ", "9036499548"],
-    ["Yaragatti", "ಯರಗಟ್ಟಿ", ""],
+    ["Yaragatti", "ಯರಗಟ್ಟಿ", "6363286565"],
     ["Savadatti", "ಸವದತ್ತಿ", "9036499540"],
   ],
   fixed: [
@@ -40,7 +40,6 @@ export const society = {
   loans: [
     ["Gold loan", "ಬಂಗಾರ ಸಾಲ", 13],
     ["Vehicle loan", "ವಾಹನ ಸಾಲ", 13.5],
-    ["Agricultural loan", "ಕೃಷಿ ಸಾಲ", 14],
     ["Medium-term loan", "ಮಧ್ಯಮಾವಧಿ ಸಾಲ", 14],
     ["Cash credit", "ನಗದು ಪತ್ತಿನ ಸಾಲ", 14],
     ["Gold overdraft", "ಬಂಗಾರ ಓವರ್‌ಡ್ರಾಫ್ಟ್", 13],

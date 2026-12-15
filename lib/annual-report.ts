@@ -279,7 +279,7 @@ export const annualReport = {
     },
     {
       tier: "director",
-      name: ["Shri Vijay A. Sonawalkar", "ಶ್ರೀ ವಿಜಯ ಆ. ಸೋನವಾಲಕರ"],
+      name: ["Shri Vijay A. Sonawalkar", "ವಿಜಯ ಅ ಸೋನವಾಲಕರ"],
       role: ["Director", "ನಿರ್ದೇಶಕರು"],
       initials: "VS",
       sourcePage: "/board.jpg",
@@ -295,13 +295,9 @@ export const annualReport = {
     },
     {
       tier: "director",
-      name: ["Shri Tammanna Y. Revannavar", "ಶ್ರೀ ತಮ್ಮಣ್ಣಾ ಯ. ರೇವಣ್ಣವರ"],
+      name: ["Shri Tammanna Y. Jhandekurabar", "ತಮ್ಮಣ್ಣ ಯ ಝಂಡೇಕುರಬರ"],
       role: ["Director", "ನಿರ್ದೇಶಕರು"],
-      initials: "TR",
-      note: [
-        "Glare on surname in photo — verify spelling",
-        "ಚಿತ್ರದಲ್ಲಿ ಉಪನಾಮದ ಮೇಲೆ ಬೆಳಕಿದೆ — ಪರಿಶೀಲಿಸಿ",
-      ],
+      initials: "TJ",
       sourcePage: "/board.jpg",
       status: "needs_verification",
     },
@@ -315,7 +311,7 @@ export const annualReport = {
     },
     {
       tier: "director",
-      name: ["Shri Siddappa D. Pujeri", "ಶ್ರೀ ಸಿದ್ದಪ್ಪ ದೊ.ಹ. ಪೂಜೇರಿ"],
+      name: ["Shri Siddappa D. Pujeri", "ಸಿದ್ದಪ್ಪ ದೊ ಕ ಪೂಜೆರಿ"],
       role: ["Director", "ನಿರ್ದೇಶಕರು"],
       initials: "SP",
       sourcePage: "/board.jpg",
@@ -381,16 +377,6 @@ export const annualReport = {
         "ದ್ವಿಚಕ್ರ ಮತ್ತು ನಾಲ್ಕು ಚಕ್ರ ವಾಹನ ಸಾಲ",
       ],
       sourcePage: "/loan-rates.jpg",
-      status: "needs_verification",
-    },
-    {
-      name: ["Agricultural loan", "ಕೃಷಿ ಸಾಲ"],
-      rate: 14,
-      description: [
-        "Seasonal farm & allied credit (society prospectus)",
-        "ಕೃಷಿ ಮತ್ತು ಪೂರಕ ಚಟುವಟಿಕೆ ಸಾಲ (ಮಾಹಿತಿ ಪತ್ರ)",
-      ],
-      sourcePage: "/loan-rates.jpg (prospectus)",
       status: "needs_verification",
     },
     {

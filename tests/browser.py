@@ -93,7 +93,7 @@ with sync_playwright() as api:
 
             # Switch to Loan rates tab
             page.locator('.reportModal-tabs button').nth(3).click()
-            assert page.locator(".rateBarRow").count() == 6
+            assert page.locator(".rateBarRow").count() == 5
 
             # Esc closes and restores focus to trigger card
             page.keyboard.press("Escape")
@@ -159,7 +159,7 @@ with sync_playwright() as api:
             assert page.locator(".bar").count() == 9
             assert page.evaluate("document.body.scrollWidth") <= width
             page.emulate_media(media="print")
-            assert page.locator("#paper tr:visible").count() == 17
+            assert page.locator("#paper tr:visible").count() == 16
             page.emulate_media(media="screen")
             page.click("[data-do=language]")
             page.reload(wait_until="networkidle")

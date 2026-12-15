@@ -27,4 +27,4 @@ Use the project root with a Next.js host or a Node.js server. Keep package-lock.
 - components/Model.tsx is a lazy-loaded Three.js illustration. Keep the supplied building views in public. Update public/mark.svg and app/icon.svg with the approved artwork.
 - app/globals.css contains the responsive design, Tailwind imports, book animation, reduced motion support and print styles.
 
-Before launch, confirm the V emblem, announcement, branch spellings, public report photos and calculator conventions with the society. Yaragatti routes to the head office until its number is verified. Maps links perform searches. Calls open the user's dialler. No account, transaction, application or message data is collected.
+Before launch, confirm the V emblem, announcement, branch spellings, public report photos and calculator conventions with the society. Maps links perform searches. Calls open the user's dialler. No account, transaction, application or message data is collected.
