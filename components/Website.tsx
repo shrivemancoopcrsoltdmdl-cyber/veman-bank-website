@@ -494,7 +494,22 @@ export default function Website() {
           <button onClick={() => privacy.current?.showModal()}>
             {t("Privacy", "ಗೌಪ್ಯತೆ")}
           </button>
-          <small>© 2026 Shri Veman Co-op. Credit Society Ltd.</small>
+          <small>
+            © 2026 Shri Veman Co-op. Credit Society Ltd. · Built by{" "}
+            <a
+              href="https://webkoder.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="!text-[length:inherit]"
+            >
+              Webkoder (webkoder.in)
+            </a>{" "}
+            · Vaseem (
+            <a href="tel:+919738176663" className="!text-[length:inherit]">
+              9738176663
+            </a>
+            )
+          </small>
         </div>
       </footer>
       <dialog ref={privacy} id="privacy">
