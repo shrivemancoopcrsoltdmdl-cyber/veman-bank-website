@@ -11,6 +11,7 @@ export function estimate(
     amount > 1e9 ||
     !Number.isFinite(percent) ||
     percent < 0 ||
+    percent > 100 ||
     !(duration > 0) ||
     !Number.isFinite(duration)
   )
@@ -25,9 +26,16 @@ export function estimate(
       : amount / duration;
     return { total, interest: total * duration - amount };
   }
-  const total =
-    kind === "fixed"
-      ? amount * (1 + rate * duration)
-      : amount * (1 + rate) ** duration;
+  if (kind === "cumulative") {
+    const months = Math.round(duration * 12);
+    const invested = amount * months;
+    let maturity = 0;
+    for (let m = 1; m <= months; m++) {
+      maturity += amount * (1 + rate / 4) ** ((4 * m) / 12);
+    }
+    const total = Math.floor(maturity);
+    return { total, interest: total - invested, invested };
+  }
+  const total = amount * (1 + rate * duration);
   return { total, interest: total - amount };
 }

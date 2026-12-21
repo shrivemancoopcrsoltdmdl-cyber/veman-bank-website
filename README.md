@@ -20,7 +20,7 @@ Use the project root with a Next.js host or a Node.js server. Keep package-lock.
 ## Maintain
 
 - lib/society.ts contains bilingual announcements, rates, branch contacts and historical figures. Each text pair is ordered English then Kannada. Percentages are entered as numbers, fixed and cumulative durations in years.
-- lib/finance.ts computes illustrative returns and EMIs. Fixed deposits use simple interest, cumulative deposits assume annual compounding and EMI estimates assume monthly reducing balances. Concessions are mutually exclusive.
+- lib/finance.ts computes illustrative returns and EMIs. Fixed deposits use simple interest, cumulative deposits use monthly recurring deposits with quarterly compounding and EMI estimates assume monthly reducing balances. Concessions are mutually exclusive.
 - components/Website.tsx holds navigation, the gallery, FAQs, branch finder and contact links.
 - components/Journey.tsx holds the passbook and Kannada annual report excerpts.
 - components/Products.tsx renders the rate tables, estimates and print sheet.

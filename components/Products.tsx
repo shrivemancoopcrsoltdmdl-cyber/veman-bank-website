@@ -32,7 +32,8 @@ export default function Products({ lang }: { lang: Language }) {
   const [idx, setIdx] = useState(0),
     [amount, setAmount] = useState("1,00,000"),
     [term, setTerm] = useState("36"),
-    [bonus, setBonus] = useState(0);
+    [bonus, setBonus] = useState(0),
+    [customRate, setCustomRate] = useState<string | null>(null);
   const skipNextScroll = useRef(false);
   useEffect(() => {
     function sync() {
@@ -45,6 +46,7 @@ export default function Products({ lang }: { lang: Language }) {
       ) {
         setKind(k === "rates" ? "fixed" : k);
         setIdx(0);
+        setCustomRate(null);
         if (k !== "rates" && !skipNextScroll.current) {
           document.getElementById("rates")?.scrollIntoView();
         }
@@ -56,8 +58,13 @@ export default function Products({ lang }: { lang: Language }) {
     return () => window.removeEventListener("hashchange", sync);
   }, []);
   const loan = kind === "loans",
-    fixed = kind === "fixed";
+    fixed = kind === "fixed",
+    cumulative = kind === "cumulative";
   const row = d[kind][idx];
+  const presetRate = row[2] + (fixed ? bonus : 0);
+  const rateValue = customRate ?? String(presetRate);
+  const trimmedRate = rateValue.trim();
+  const parsedRate = trimmedRate === "" ? NaN : Number(trimmedRate);
   const rawAmount = amount.replace(/[,\s]/g, "");
   const parsedAmount = /^\d+$/.test(rawAmount) ? Number(rawAmount) : NaN;
   const result =
@@ -66,9 +73,25 @@ export default function Products({ lang }: { lang: Language }) {
       : estimate(
           kind,
           parsedAmount,
-          row[2] + (fixed ? bonus : 0),
+          parsedRate,
           loan ? Number(term) : (row[3] ?? 0),
         );
+  const principalAmount =
+    result && "invested" in result && typeof result.invested === "number"
+      ? result.invested
+      : Number.isFinite(parsedAmount)
+        ? parsedAmount
+        : 0;
+  const chartTotal = result ? principalAmount + result.interest : 0;
+  const radius = 44;
+  const circumference = 2 * Math.PI * radius;
+  const interestArc =
+    chartTotal > 0 && result
+      ? (result.interest / chartTotal) * circumference
+      : 0;
+  const sliderRate = Number.isFinite(parsedRate)
+    ? Math.min(30, Math.max(0, parsedRate))
+    : presetRate;
   const info = t(
     "Senior citizens receive an additional 0.50%. Eligible persons with disabilities and ex-service personnel receive an additional 1% on fixed deposits.",
     "ಹಿರಿಯ ನಾಗರಿಕರಿಗೆ 0.50% ಮತ್ತು ಅರ್ಹ ವಿಶೇಷ ಚೇತನರು ಹಾಗೂ ಮಾಜಿ ಸೈನಿಕರಿಗೆ 1% ಹೆಚ್ಚುವರಿ ಬಡ್ಡಿ.",
@@ -76,7 +99,10 @@ export default function Products({ lang }: { lang: Language }) {
   const schemes = [
     {
       Icon: Coins,
-      title: t("Double scheme", "ಡಬಲ್ ಸ್ಕೀಮ್"),
+      title: t(
+        "Laxmi Cash Certificate (Double Scheme)",
+        "ಲಕ್ಷ್ಮೀ ಕ್ಯಾಶ್ ಸರ್ಟಿಫಿಕೇಟ್ (ಡಬಲ್ ಸ್ಕೀಮ್)",
+      ),
       copy: t(
         "₹1,00,000 → ₹2,00,000 in 78 months.",
         "78 ತಿಂಗಳಲ್ಲಿ ₹1,00,000 ರಿಂದ ₹2,00,000.",
@@ -84,7 +110,7 @@ export default function Products({ lang }: { lang: Language }) {
     },
     {
       Icon: BookOpen,
-      title: t("Children’s scheme", "ಮಕ್ಕಳಿಗಾಗಿ ಯೋಜನೆ"),
+      title: t("Children’s Plan Deposit", "ಮಕ್ಕಳ ಯೋಜನೆ ಠೇವಣಿ"),
       copy: t(
         "For children under 12. ₹10,000 → ₹30,000 in 10 years.",
         "12 ವರ್ಷದೊಳಗಿನ ಮಕ್ಕಳಿಗೆ. 10 ವರ್ಷಗಳಲ್ಲಿ ₹10,000 ರಿಂದ ₹30,000.",
@@ -92,7 +118,7 @@ export default function Products({ lang }: { lang: Language }) {
     },
     {
       Icon: Landmark,
-      title: t("Aishwarya Nidhi", "ಐಶ್ವರ್ಯ ನಿಧಿ"),
+      title: t("Aishwarya Nidhi Deposit", "ಐಶ್ವರ್ಯ ನಿಧಿ ಠೇವಣಿ"),
       copy: t(
         "100 months. Ask a branch about the ₹10,000 and ₹25,000 amounts.",
         "100 ತಿಂಗಳು. ₹10,000 ಮತ್ತು ₹25,000 ಮೊತ್ತಗಳ ವಿವರಗಳಿಗೆ ಶಾಖೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ.",
@@ -122,6 +148,7 @@ export default function Products({ lang }: { lang: Language }) {
                 skipNextScroll.current = true;
                 setKind(k);
                 setIdx(0);
+                setCustomRate(null);
                 history.replaceState(
                   history.state,
                   "",
@@ -166,10 +193,14 @@ export default function Products({ lang }: { lang: Language }) {
               <h3>
                 {loan
                   ? t("EMI calculator", "ಇಎಂಐ ಲೆಕ್ಕಾಚಾರ")
-                  : t("Deposit calculator", "ಠೇವಣಿ ಲೆಕ್ಕಾಚಾರ")}
+                  : cumulative
+                    ? t("RD deposit calculator", "ಆರ್‌ಡಿ ಠೇವಣಿ ಲೆಕ್ಕಾಚಾರ")
+                    : t("Deposit calculator", "ಠೇವಣಿ ಲೆಕ್ಕಾಚಾರ")}
               </h3>
               <label>
-                {t("Amount", "ಮೊತ್ತ")}
+                {kind === "cumulative"
+                  ? t("Monthly deposit", "ಮಾಸಿಕ ಠೇವಣಿ")
+                  : t("Amount", "ಮೊತ್ತ")}
                 <span className="money-input">
                   <span aria-hidden="true">₹</span>
                   <input
@@ -196,7 +227,10 @@ export default function Products({ lang }: { lang: Language }) {
                 <select
                   id="kind"
                   value={idx}
-                  onChange={(e) => setIdx(+e.target.value)}
+                  onChange={(e) => {
+                    setIdx(+e.target.value);
+                    setCustomRate(null);
+                  }}
                 >
                   {d[kind].map((r, i) => (
                     <option key={i} value={i}>
@@ -204,6 +238,35 @@ export default function Products({ lang }: { lang: Language }) {
                     </option>
                   ))}
                 </select>
+              </label>
+              <label>
+                {t("Rate of interest (p.a.)", "ಬಡ್ಡಿ ದರ (ವಾರ್ಷಿಕ)")}
+                <span className="money-input rate-input">
+                  <input
+                    id="rate"
+                    type="number"
+                    inputMode="decimal"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    value={rateValue}
+                    onChange={(e) => setCustomRate(e.target.value)}
+                  />
+                  <span aria-hidden="true">%</span>
+                </span>
+                <input
+                  type="range"
+                  className="rate-slider"
+                  aria-label={t(
+                    "Interest rate slider",
+                    "ಬಡ್ಡಿ ದರ ಸ್ಲೈಡರ್",
+                  )}
+                  min="0"
+                  max="30"
+                  step="0.1"
+                  value={sliderRate}
+                  onChange={(e) => setCustomRate(e.target.value)}
+                />
               </label>
               {loan && (
                 <label>
@@ -225,7 +288,10 @@ export default function Products({ lang }: { lang: Language }) {
                       type="checkbox"
                       id="senior"
                       checked={bonus === 0.5}
-                      onChange={(e) => setBonus(e.target.checked ? 0.5 : 0)}
+                      onChange={(e) => {
+                        setBonus(e.target.checked ? 0.5 : 0);
+                        setCustomRate(null);
+                      }}
                     />{" "}
                     {t("Senior citizen", "ಹಿರಿಯ ನಾಗರಿಕ")} (+0.50%)
                   </label>
@@ -234,7 +300,10 @@ export default function Products({ lang }: { lang: Language }) {
                       type="checkbox"
                       id="benefit"
                       checked={bonus === 1}
-                      onChange={(e) => setBonus(e.target.checked ? 1 : 0)}
+                      onChange={(e) => {
+                        setBonus(e.target.checked ? 1 : 0);
+                        setCustomRate(null);
+                      }}
                     />{" "}
                     {t(
                       "Eligible person with disability or ex-service member",
@@ -251,15 +320,79 @@ export default function Products({ lang }: { lang: Language }) {
                       ? t("Monthly EMI", "ಮಾಸಿಕ ಕಂತು")
                       : t("Estimated maturity", "ಅಂದಾಜು ಮೊತ್ತ")}
                     <strong>{money(result.total)}</strong>
+                    {"invested" in result && typeof result.invested === "number"
+                      ? `${t("Invested", "ಹೂಡಿಕೆ")} · ${money(result.invested)} · `
+                      : ""}
                     {t("Interest", "ಬಡ್ಡಿ")} · {money(result.interest)}
                   </>
                 ) : (
                   t(
-                    "Enter a valid amount and duration.",
-                    "ಸರಿಯಾದ ಮೊತ್ತ ಮತ್ತು ಅವಧಿ ನಮೂದಿಸಿ.",
+                    "Enter a valid amount, rate and duration.",
+                    "ಸರಿಯಾದ ಮೊತ್ತ, ಬಡ್ಡಿ ದರ ಮತ್ತು ಅವಧಿ ನಮೂದಿಸಿ.",
                   )
                 )}
               </output>
+              {result && chartTotal > 0 && (
+                <div className="calc-chart">
+                  <svg
+                    width="136"
+                    height="136"
+                    viewBox="0 0 120 120"
+                    role="img"
+                    aria-label={t(
+                      "Principal and interest breakdown chart",
+                      "ಮೂಲ ಮೊತ್ತ ಮತ್ತು ಬಡ್ಡಿ ವಿಭಜನೆ ನಕ್ಷೆ",
+                    )}
+                  >
+                    <circle
+                      cx="60"
+                      cy="60"
+                      r={radius}
+                      fill="none"
+                      stroke="#dce8f8"
+                      strokeWidth="18"
+                    />
+                    <circle
+                      cx="60"
+                      cy="60"
+                      r={radius}
+                      fill="none"
+                      stroke="var(--blue)"
+                      strokeWidth="18"
+                      strokeDasharray={`${interestArc} ${circumference}`}
+                      transform="rotate(-90 60 60)"
+                    />
+                  </svg>
+                  <div className="calc-legend">
+                    <div>
+                      <span className="dot dot-principal" />
+                      <div>
+                        <small>
+                          {cumulative
+                            ? t("Invested amount", "ಹೂಡಿಕೆ ಮೊತ್ತ")
+                            : loan
+                              ? t("Loan principal", "ಸಾಲದ ಮೊತ್ತ")
+                              : t("Principal", "ಮೂಲ ಮೊತ್ತ")}
+                        </small>
+                        <b>{money(principalAmount)}</b>
+                      </div>
+                    </div>
+                    <div>
+                      <span className="dot dot-interest" />
+                      <div>
+                        <small>
+                          {cumulative
+                            ? t("Est. returns", "ಅಂದಾಜು ಲಾಭ")
+                            : loan
+                              ? t("Total interest", "ಒಟ್ಟು ಬಡ್ಡಿ")
+                              : t("Interest", "ಬಡ್ಡಿ")}
+                        </small>
+                        <b>{money(result.interest)}</b>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
               <small>
                 {loan
                   ? t(
@@ -272,8 +405,8 @@ export default function Products({ lang }: { lang: Language }) {
                         "ತೆರಿಗೆಗೆ ಮುನ್ನ ಸರಳ ಬಡ್ಡಿಯ ಅಂದಾಜು. ಶಾಖೆಯಲ್ಲಿ ವಿವರ ಪಡೆಯಿರಿ.",
                       )
                     : t(
-                        "Estimate assuming annual compounding before tax. Confirm with your branch.",
-                        "ವಾರ್ಷಿಕ ಚಕ್ರಬಡ್ಡಿಯ ಆಧಾರದಲ್ಲಿ ತೆರಿಗೆಗೆ ಮುನ್ನ ಅಂದಾಜು. ಶಾಖೆಯಲ್ಲಿ ವಿವರ ಪಡೆಯಿರಿ.",
+                        "Monthly recurring deposit estimate assuming quarterly compounding before tax. Confirm with your branch.",
+                        "ತ್ರೈಮಾಸಿಕ ಚಕ್ರಬಡ್ಡಿಯ ಆಧಾರದಲ್ಲಿ ಮಾಸಿಕ ಸಂಚಿತ ಠೇವಣಿಯ ಅಂದಾಜು. ಶಾಖೆಯಲ್ಲಿ ವಿವರ ಪಡೆಯಿರಿ.",
                       )}
               </small>
               <div className="follow">
